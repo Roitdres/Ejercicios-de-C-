@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="ConsoleApp1/M2Ejercicio1.csproj" Id="053d0c82-48f8-470f-9f1e-934d08bb7d16" />
+  <Project Path="Ejercicio1U3/M3Ejercicio1.csproj" Id="48bb9ffa-c3a0-48ef-9982-c8c9a96bf7df" />
+  <Project Path="Ejercicio2/Ejercicio2.csproj" Id="2eb57736-a335-4cb1-873c-9b869202f621" />
+  <Project Path="Ejercicio2U2/M2Ejercicio2.csproj" Id="4404c4ca-49d3-4f06-bfc5-042676ff901b" />
+  <Project Path="Ejercicio3/Ejercicio3.csproj" Id="f52ba8d5-ca80-462b-ae0b-ddd6506bc867" />
+  <Project Path="Ejercicios/Ejercicios.csproj" Id="83ce1ff3-6b61-4db0-8d1e-7a8ce28d1b29" />
+</Solution>
