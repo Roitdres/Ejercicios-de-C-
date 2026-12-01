@@ -22,8 +22,8 @@ namespace Ejercicio1U3
         };
 
             IEnumerable<Producto> resultado = productos
-                .Where(p => p.Precio > 50)
-                .OrderBy(p => p.Precio);
+                .Where(p => p.Precio > 50 && p.Stock > 10)
+                .OrderByDescending(p => p.Precio);
 
             resultado.ToList().ForEach(p =>
                 Console.WriteLine($"{p.Nombre} - Precio: {p.Precio:C2} - Stock: {p.Stock}"));
