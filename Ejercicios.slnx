@@ -4,5 +4,7 @@
   <Project Path="Ejercicio2/Ejercicio2.csproj" Id="2eb57736-a335-4cb1-873c-9b869202f621" />
   <Project Path="Ejercicio2U2/M2Ejercicio2.csproj" Id="4404c4ca-49d3-4f06-bfc5-042676ff901b" />
   <Project Path="Ejercicio3/Ejercicio3.csproj" Id="f52ba8d5-ca80-462b-ae0b-ddd6506bc867" />
-  <Project Path="Ejercicios/Ejercicios.csproj" Id="83ce1ff3-6b61-4db0-8d1e-7a8ce28d1b29" />
+  <Project Path="Ejercicio4/Ejercicio4.csproj" Id="416dfe52-8b82-4e83-86c5-a3a14867acd9" />
+  <Project Path="Ejercicios/Ejercicio1.csproj" Id="83ce1ff3-6b61-4db0-8d1e-7a8ce28d1b29" />
+  <Project Path="M2Ejercicio3/M2Ejercicio3.csproj" Id="860766ee-93d6-4b45-b98e-42d1496e5675" />
 </Solution>
