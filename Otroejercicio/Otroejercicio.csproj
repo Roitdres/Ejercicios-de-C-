@@ -4,10 +4,10 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{B0F0B84A-EB36-45B0-B417-F8D9D361E218}</ProjectGuid>
+    <ProjectGuid>{579003C3-CB60-437D-B8C9-BE86E17F6BEE}</ProjectGuid>
     <OutputType>Exe</OutputType>
-    <RootNamespace>Otroejercicio</RootNamespace>
-    <AssemblyName>Otroejercicio</AssemblyName>
+    <RootNamespace>OtroEjercicio</RootNamespace>
+    <AssemblyName>OtroEjercicio</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
