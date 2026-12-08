@@ -21,7 +21,7 @@ namespace OtroEjercicioM2
         public string Conductor { get; set; }
         public DateTime HoraEntrada { get; set; }
         public DateTime? HoraSalida { get; set; }
-        public double TotalPagado { get; set;}
+        public double? TotalPagado { get; set;}
 
 
         public void RegistrarSalida(DateTime fechaSalida)
@@ -30,10 +30,10 @@ namespace OtroEjercicioM2
 
             TimeSpan tiempoDentro = HoraSalida.Value - HoraEntrada;
 
-            // Math.Ceiling redondea hacia arriba (ej. 1.16 horas -> 2 horas)
+            
             double horasCobradas = Math.Ceiling(tiempoDentro.TotalHours);
 
-            // Si entró y salió en el mismo minuto (0 horas), el mínimo es 1 hora
+           
             if (horasCobradas < 1)
             {
                 horasCobradas = 1;

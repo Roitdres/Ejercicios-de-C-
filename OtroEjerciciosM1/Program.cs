@@ -45,14 +45,14 @@ namespace OtroEjerciciosM1
             while (!salir)
             {
 
-
+                Console.WriteLine("Bievenido");
                 Console.WriteLine("\n--- MENÚ ---");
-                Console.WriteLine("Consultar Saldo");
-                Console.WriteLine("Depositar");
-                Console.WriteLine("Retirar");
-             
-                Console.WriteLine("Ver historial");
-                Console.WriteLine("Salir");
+                Console.WriteLine("1.Consultar Saldo");
+                Console.WriteLine("2.Depositar");
+                Console.WriteLine("3.Retirar");
+                Console.WriteLine("4.Transferir");
+                Console.WriteLine("5.Ver historial");
+                Console.WriteLine("6.Salir");
 
                 string entrada = Console.ReadLine();
 
@@ -71,10 +71,19 @@ namespace OtroEjerciciosM1
                         
                         break;
                     case 2:
-                        Console.Write("Ingrese el monto a retirar: ");
-                        if (!double.TryParse(Console.ReadLine(), out double montoDeposito) || montoDeposito <= 0)
+                        Console.Write("Ingrese el monto a depositar: ");
+                        if (!double.TryParse(Console.ReadLine(), out double montoDeposito))
                         {
-                            Console.WriteLine("El valor ingresado no es válido. Debe ser un número mayor a cero.");
+                            Console.WriteLine("El valor ingresado no es válido.");
+
+                        }
+                        else if (montoDeposito < 0)
+                        {
+                            Console.WriteLine("El monto no puede ser negativo.");
+                        }
+                        else if (montoDeposito == 0)
+                        {
+                            Console.WriteLine("Error: El monto debe ser mayor a 0.");
                         }
 
                         else
@@ -86,9 +95,17 @@ namespace OtroEjerciciosM1
                         break;
                     case 3:
                         Console.Write("Ingrese el monto a retirar: ");
-                        if (!double.TryParse(Console.ReadLine(), out double montoRetiro) || montoRetiro <= 0)
+                        if (!double.TryParse(Console.ReadLine(), out double montoRetiro))
                         {
-                            Console.WriteLine("El valor ingresado no es válido. Debe ser un número mayor a cero.");
+                            Console.WriteLine("El valor ingresado no es válido. ");
+                        }
+                        else if (montoRetiro < 0)
+                        {
+                            Console.WriteLine("El monto no puede ser negativo");
+                        }
+                        else if (montoRetiro == 0)
+                        {
+                            Console.WriteLine("El monto debe ser mayor que cero.");
                         }
                         else if (montoRetiro > saldo)
                         {
@@ -97,11 +114,46 @@ namespace OtroEjerciciosM1
                         else
                         {
                             saldo -= montoRetiro;
-                            historial.Add($"Deposito {montoRetiro}");
+                            historial.Add($"Retiro {montoRetiro}");
                             Console.WriteLine($" Saldo actual: {saldo}");
                         }
                         break;
                     case 4:
+
+                        Console.WriteLine("A que cuenta desea tranferir:");
+                        string cuenta = Console.ReadLine();
+                        if (!int.TryParse(cuenta, out int op2))
+                        {
+                            Console.WriteLine("Por favor, ingresa un número válido.");
+                       
+                        }
+                        Console.WriteLine("Cuanto desea transferir");
+                        if (!double.TryParse(Console.ReadLine(), out double montotransferir))
+                        {
+                            Console.WriteLine("El valor ingresado no es válido. ");
+                        }
+
+                        else if (montotransferir < 0)
+                        {
+                            Console.WriteLine("El monto no puede ser negativo");
+                        }
+                        else if (montotransferir == 0)
+                        {
+                            Console.WriteLine("El monto debe ser mayor que cero.");
+                        }
+                        else if (montotransferir > saldo)
+                        {
+                            Console.WriteLine($"Fondos insuficientes. Saldo disponible: {saldo}");
+                        }
+                        else
+                        {
+                            saldo -= montotransferir;
+                            historial.Add($"Transferido {montotransferir} a cuenta : {cuenta}");
+                            Console.WriteLine($" Saldo actual: {saldo}");
+                        }
+                        break;
+
+                    case 5:
                         Console.WriteLine("\n--- HISTORIAL DE MOVIMIENTOS ---");
                         if (historial.Count == 0)
                         {
@@ -116,8 +168,7 @@ namespace OtroEjerciciosM1
                             Console.WriteLine($" Saldo actual: {saldo}");
                         }
                         break;
-
-                    case 5:
+                    case 6:
                         salir = true;
                         Console.WriteLine("Saliendo del programa...");
                         break;
@@ -153,7 +204,7 @@ namespace OtroEjerciciosM1
                 if (pin == entrada)
                 { 
                 Menu();
-                    Console.WriteLine("Bievenido");
+
                     break;
                 }
                 Console.WriteLine($"Intentelo de a usado {i} intento de maximo de 3 ");
