@@ -69,5 +69,42 @@ namespace OtroEjercicioM2
                 }
             }
         }
+
+        public static string PedirPlaca(string mensaje, int longitud = 7)
+        {
+            while (true)
+            {
+                string placa = PedirTextoNoVacio(mensaje).ToUpper();
+
+                if (placa.Length != longitud)
+                {
+                    Console.WriteLine($"Error: La placa debe tener exactamente {longitud} caracteres.");
+                    continue;
+                }
+
+                if (!placa.All(char.IsLetterOrDigit))
+                {
+                    Console.WriteLine("Error: La placa solo puede contener letras y números.");
+                    continue;
+                }
+
+                return placa;
+            }
+        }
+
+        public static string PedirSoloLetras(string mensaje)
+        {
+            while (true)
+            {
+                string texto = PedirTextoNoVacio(mensaje);
+
+                if (texto.All(c => char.IsLetter(c) || c == ' '))
+                {
+                    return texto;
+                }
+
+                Console.WriteLine("Error: Solo se permiten letras y espacios.");
+            }
+        }
     }
 }

@@ -21,7 +21,7 @@ namespace OtroEjercicioM2
         public string Conductor { get; set; }
         public DateTime HoraEntrada { get; set; }
         public DateTime? HoraSalida { get; set; }
-        public double? TotalPagado { get; set;}
+        public double TotalPagado { get; set;}
 
 
         public void RegistrarSalida(DateTime fechaSalida)
