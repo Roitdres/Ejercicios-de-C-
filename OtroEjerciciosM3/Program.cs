@@ -42,7 +42,7 @@ namespace OtroEjerciciosM3
                     .Where(p => p.AnioEstreno > 2010 && p.Calificacion > 7.5)
                     .Select(p => $"{p.Titulo} ({p.AnioEstreno})")
                     .ToList();
-                Console.WriteLine("=== 1. Películas > 2010 con calificación > 7.5 ===");
+                
             Console.WriteLine("=== 1. Películas > 2010 con calificación > 7.5 ===");
             consulta1.ForEach(item => Console.WriteLine(item));
 
@@ -59,7 +59,7 @@ namespace OtroEjerciciosM3
                             .ThenBy(p => p.AnioEstreno)
                                     .ToList();
             Console.WriteLine("\n=== 3. De la mejor a peor segun la calificacion ===");
-            consulta3.ForEach(p => Console.WriteLine(p));
+            consulta3.ForEach(p => Console.WriteLine($"{p.Titulo} ({p.AnioEstreno}) - Calificación: {p.Calificacion}"));
 
 
             List<Pelicula> consulta4 = peliculas
@@ -67,16 +67,19 @@ namespace OtroEjerciciosM3
                      .Take(5)
                      .ToList();
             Console.WriteLine("\n=== 4. Las mejores 5 peliculas segun la calificacion ===");
-            consulta4.ForEach(p => Console.WriteLine(p));
+            consulta4.ForEach(p => Console.WriteLine($"{p.Titulo} - Calificación: {p.Calificacion}"));
+        
 
-            int pagina = 1;
+            // int pagina = 1;
             List<Pelicula> consulta5 = peliculas
                 .OrderBy(p =>p.Id)
-                     .Skip((pagina - 1) * 4)
+                     .Skip(0 * 4)
                      .Take(4)
                      .ToList();
+           
+
             Console.WriteLine("\n=== 5. Peliculas paginadas ===");
-            consulta5.ForEach(p => Console.WriteLine(p));
+            consulta5.ForEach(p => Console.WriteLine($"{p.Id}. {p.Titulo} ({p.Genero})"));
 
 
             Pelicula consulta6 = peliculas
